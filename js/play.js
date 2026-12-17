@@ -22,6 +22,8 @@ function board(){
 function quit(why){link.stop();link=me=null;localStorage.removeItem(key('room'));notice=why}
 
 function render(){
+  if(link&&me?.phase==='game'&&status==='online')return Views.show(me,link);
+  Views.reset();
   const app=document.getElementById('app');
   const top=el('div',{className:'row'},el('h2',{className:'box',textContent:T('title')}),el('button',{textContent:lang==='en'?'ES':'EN',onclick(){toggleLang();render()}}));
   if(!link){
